@@ -1,8 +1,10 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+// Release stock held by unpaid orders. Runs every minute so an order is cancelled
+// at most ~1 minute after its 30-minute payment window closes.
+Schedule::command('orders:cancel-stale')
+    ->everyMinute()
+    ->withoutOverlapping(10)
+    ->runInBackground();
