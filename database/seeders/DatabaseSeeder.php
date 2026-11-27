@@ -21,6 +21,6 @@ class DatabaseSeeder extends Seeder
 
         User::factory()->customer()->count(3)->create();
 
-        $this->call(ProductSeeder::class);
+        $this->call([ProductSeeder::class, OrderSeeder::class]);
     }
 }
