@@ -3,6 +3,7 @@
 namespace App\Actions\Order;
 
 use App\Enums\OrderStatus;
+use App\Jobs\SendOrderConfirmationEmail;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
@@ -68,6 +69,9 @@ class PlaceOrderAction
             ]);
 
             $order->items()->createMany($lines);
+
+            // Queued only once the transaction commits (ShouldQueueAfterCommit).
+            SendOrderConfirmationEmail::dispatch($order);
 
             return $order->load('items');
         });
