@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\OrderController;
+use App\Http\Controllers\Api\PaymentWebhookController;
 use App\Http\Controllers\Api\ProductController;
 use App\Models\Order;
 use App\Models\Product;
@@ -30,3 +31,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('orders', [OrderController::class, 'store'])->can('create', Order::class);
     Route::get('orders/{order}', [OrderController::class, 'show'])->can('view', 'order');
 });
+
+// Payment provider callback – authenticated by HMAC signature, not by token
+Route::post('webhooks/payment', PaymentWebhookController::class)
+    ->middleware(['webhook.signature', 'throttle:120,1'])
+    ->name('webhooks.payment');

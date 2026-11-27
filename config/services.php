@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'payment' => [
+        // Shared secret used to verify the HMAC-SHA256 X-Signature header on payment webhooks
+        'webhook_secret' => env('PAYMENT_WEBHOOK_SECRET'),
+    ],
+
 ];
