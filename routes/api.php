@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\PaymentWebhookController;
 use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\Api\ReportController;
 use App\Models\Order;
 use App\Models\Product;
 use Illuminate\Support\Facades\Route;
@@ -30,6 +31,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('orders', [OrderController::class, 'index'])->can('viewAny', Order::class);
     Route::post('orders', [OrderController::class, 'store'])->can('create', Order::class);
     Route::get('orders/{order}', [OrderController::class, 'show'])->can('view', 'order');
+
+    // Reports – admin only (Gate "view-reports")
+    Route::get('reports/top-products', [ReportController::class, 'topProducts'])->can('view-reports');
 });
 
 // Payment provider callback – authenticated by HMAC signature, not by token
